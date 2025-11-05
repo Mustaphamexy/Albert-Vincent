@@ -1,0 +1,15 @@
+{
+  
+  "name": "albert-portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio website for Albert Uchechukwu Vincent",
+  "scripts": {
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/output.css --watch",
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
+    "serve": "live-server dist"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.16",
+    "tailwindcss": "^4.1.16"
+  }
+}

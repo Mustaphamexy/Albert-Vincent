@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Albert Uchechukwu Vincent | Data Scientist</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for better mobile experience */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Prevent horizontal scrolling */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Better touch targets for mobile */
+        @media (max-width: 768px) {
+            .mobile-touch-target {
+                min-height: 44px;
+                display: flex;
+                align-items: center;
+            }
+        }
+        
+        /* Back to top button styles */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 50px;
+            height: 50px;
+            background-color: #1e40af; /* primary-800 */
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+            z-index: 40;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            background-color: #1e3a8a; /* primary-900 */
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 44px;
+                height: 44px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Navigation -->
+    <nav class="bg-primary-900 text-white sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-xl font-bold">Albert Vincent</div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#about" class="hover:text-primary-300 transition-colors mobile-touch-target">About</a>
+                <a href="#education" class="hover:text-primary-300 transition-colors mobile-touch-target">Education</a>
+                <a href="#experience" class="hover:text-primary-300 transition-colors mobile-touch-target">Experience</a>
+                <a href="#skills" class="hover:text-primary-300 transition-colors mobile-touch-target">Skills</a>
+                <a href="#projects" class="hover:text-primary-300 transition-colors mobile-touch-target">Projects</a>
+                <a href="#contact" class="hover:text-primary-300 transition-colors mobile-touch-target">Contact</a>
+            </div>
+            <div class="md:hidden">
+                <button id="menu-toggle" class="focus:outline-none mobile-touch-target px-2" aria-label="Toggle menu">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu-overlay" class="mobile-menu-overlay"></div>
+        
+        <!-- Mobile Menu (off-canvas sliding from right) -->
+        <div id="mobile-menu" class="bg-primary-800 fixed top-0 right-0 h-full w-64 transform translate-x-full md:hidden px-6 py-8 transition-transform duration-300 ease-in-out z-50">
+            <div class="flex justify-between items-center mb-8">
+                <div class="text-xl font-bold">Albert Vincent</div>
+                <button id="menu-close" class="text-white text-xl mobile-touch-target px-2">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="flex flex-col space-y-6">
+                <a href="#about" class="text-white hover:text-primary-300 transition-colors text-lg mobile-touch-target py-2" onclick="closeMobileMenu()">About</a>
+                <a href="#education" class="text-white hover:text-primary-300 transition-colors text-lg mobile-touch-target py-2" onclick="closeMobileMenu()">Education</a>
+                <a href="#experience" class="text-white hover:text-primary-300 transition-colors text-lg mobile-touch-target py-2" onclick="closeMobileMenu()">Experience</a>
+                <a href="#skills" class="text-white hover:text-primary-300 transition-colors text-lg mobile-touch-target py-2" onclick="closeMobileMenu()">Skills</a>
+                <a href="#projects" class="text-white hover:text-primary-300 transition-colors text-lg mobile-touch-target py-2" onclick="closeMobileMenu()">Projects</a>
+                <a href="#contact" class="text-white hover:text-primary-300 transition-colors text-lg mobile-touch-target py-2" onclick="closeMobileMenu()">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-gradient-to-r from-primary-700 to-primary-900 text-white pt-12 pb-16 md:py-24 overflow-hidden">
+        <!-- Data Science Background SVG -->
+        <div class="absolute inset-0 opacity-10">
+            <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                    <pattern id="dataPoints" width="60" height="60" patternUnits="userSpaceOnUse">
+                        <circle cx="10" cy="10" r="1.5" fill="white"/>
+                        <circle cx="30" cy="20" r="1.5" fill="white"/>
+                        <circle cx="50" cy="40" r="1.5" fill="white"/>
+                        <circle cx="20" cy="50" r="1.5" fill="white"/>
+                        <circle cx="40" cy="10" r="1.5" fill="white"/>
+                    </pattern>
+                    <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="white" stop-opacity="0.1" />
+                        <stop offset="50%" stop-color="white" stop-opacity="0.05" />
+                        <stop offset="100%" stop-color="white" stop-opacity="0.1" />
+                    </linearGradient>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+                <rect width="100%" height="100%" fill="url(#dataPoints)" />
+                <path d="M0,75 Q150,25 300,75 T600,75 T900,75 T1200,75 T1500,75" stroke="url(#waveGradient)" stroke-width="2" fill="none"/>
+                <path d="M0,150 Q150,100 300,150 T600,150 T900,150 T1200,150 T1500,150" stroke="url(#waveGradient)" stroke-width="2" fill="none"/>
+                <path d="M0,225 Q150,175 300,225 T600,225 T900,225 T1200,225 T1500,225" stroke="url(#waveGradient)" stroke-width="2" fill="none"/>
+            </svg>
+        </div>
+        
+        <div class="container mx-auto px-4 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center">
+                <!-- Profile image - top on mobile -->
+                <div class="lg:w-1/2 flex justify-center order-1 lg:order-2 mt-8 lg:mt-0 pb-10">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-96 md:h-96 bg-primary-300 rounded-full overflow-hidden border-4 border-white shadow-xl">
+                            <!-- Profile Image Placeholder -->
+                            <div class="w-full h-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
+                                <div class="text-center text-white">
+                                    <img src="./assets/Vincent.png" alt="" class="w-full h-full pb-10">
+                                    <p class="text-sm">Albert Uchechukwu Vincent</p>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Floating elements around the image -->
+                        <div class="absolute -top-2 -right-2 w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-chart-line text-white text-sm"></i>
+                        </div>
+                        <div class="absolute -bottom-2 -left-2 w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-database text-white text-sm"></i>
+                        </div>
+                        <div class="absolute top-1/2 -right-6 w-8 h-8 bg-primary-400 rounded-full flex items-center justify-center shadow-lg">
+                            <i class="fas fa-brain text-white text-xs"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Text content - bottom on mobile -->
+                <div class="lg:w-1/2 mb-10 lg:mb-0 order-2 lg:order-1 lg:pr-16">
+                    <p class="text-primary-200 text-lg mb-2">HELLO, I'M</p>
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
+                        Albert<br>Uchechukwu<br>Vincent
+                    </h1>
+                    <p class="text-xl md:text-2xl text-primary-200 mb-6">
+                        Statistics Graduate | Data Scientist | AI Enthusiast
+                    </p>
+                    <p class="text-lg mb-8 max-w-2xl">
+                        I transform data into insight and insight into impact — blending analytical precision with creative problem-solving to build data-driven solutions that inspire growth, innovation, and real-world change.
+                    </p>
+                    <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#contact" class="bg-white text-primary-800 hover:bg-primary-100 font-medium py-3 px-6 rounded-lg transition-colors text-center mobile-touch-target justify-center">
+                            Get In Touch
+                        </a>
+                        <a href="#projects" class="border-2 border-white text-white hover:bg-white hover:text-primary-800 font-medium py-3 px-6 rounded-lg transition-colors text-center mobile-touch-target justify-center">
+                            View My Work
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary-800">About Me</h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/3 mb-8 md:mb-0 flex justify-center">
+                    <div class="relative">
+                        <div class="w-64 h-64 md:w-96 md:h-96 rounded-full overflow-hidden border-4 border-primary-500 shadow-lg">
+                            <!-- Profile Image Placeholder -->
+                            <div class="w-full h-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center">
+                                <div class="text-center text-white">
+                                    <img src="./assets/Vincent_3.png" alt="">
+                                    <p class="text-xs">Albert Uchechukwu Vincent</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-10 h-10 bg-primary-500 rounded-full flex items-center justify-center shadow-md">
+                            <i class="fas fa-code text-white text-sm"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                    <p class="text-lg mb-6">
+                        I'm Uchechukwu Albert, a Statistics graduate and emerging Data Scientist who's passionate about transforming data into meaningful stories and solutions. My curiosity for how numbers shape decisions drives me to explore the intersection of data, technology, and human insight.
+                    </p>
+                    <p class="text-lg mb-6">
+                        I enjoy using tools like Python, SQL, and machine learning to uncover patterns, solve problems, and create value. At the heart of my work is a belief that data, when used thoughtfully, can inspire innovation and positive change.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mt-8">
+                        <div class="bg-primary-50 p-4 rounded-lg">
+                            <div class="text-primary-700 mb-2">
+                                <i class="fas fa-chart-line text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-primary-800 mb-2">Statistical Foundation</h3>
+                            <p class="text-sm">Strong analytical foundation from statistics studies</p>
+                        </div>
+                        <div class="bg-primary-50 p-4 rounded-lg">
+                            <div class="text-primary-700 mb-2">
+                                <i class="fas fa-brain text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-primary-800 mb-2">AI Innovation</h3>
+                            <p class="text-sm">Passionate about AI and machine learning innovation</p>
+                        </div>
+                        <div class="bg-primary-50 p-4 rounded-lg">
+                            <div class="text-primary-700 mb-2">
+                                <i class="fas fa-lightbulb text-2xl"></i>
+                            </div>
+                            <h3 class="font-bold text-primary-800 mb-2">Problem Solver</h3>
+                            <p class="text-sm">Driven to solve complex challenges with data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 bg-primary-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary-800">Education</h2>
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="p-6 md:p-8">
+                    <h3 class="text-2xl font-bold text-primary-700 mb-2">Bachelor of Technology in Statistics (BTech. in Statistics)</h3>
+                    <p class="text-lg text-primary-600 mb-4">Federal University of Technology Owerri (FUTO)</p>
+                    <p class="mb-6">
+                        Graduated with a strong foundation in statistical analysis, data modeling, and research methodology. Developed critical thinking skills and a systematic approach to problem-solving through rigorous coursework and statistical research projects.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Statistical Analysis</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Data Modeling</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Research Methods</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Probability Theory</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary-800">Experience</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-12">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <h3 class="text-xl font-bold text-primary-700">Axia Africa Capstone Project</h3>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm mt-2 md:mt-0">PROJECT</span>
+                    </div>
+                    <h4 class="text-lg font-semibold mb-2">Predicting Restaurant Ratings</h4>
+                    <p class="mb-4">
+                        Developed a machine learning model to predict restaurant ratings using various features from the dataset. This capstone project was part of my data science track with Axia Africa, demonstrating practical application of statistical modeling and machine learning techniques.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Python</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Pandas</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">NumPy</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Matplotlib</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Seaborn</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Scikit-learn</span>
+                    </div>
+                </div>
+                
+                <div class="mb-12">
+                    <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-4">
+                        <h3 class="text-xl font-bold text-primary-700">Datacamp Projects</h3>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm mt-2 md:mt-0">PROJECTS</span>
+                    </div>
+                    <p class="mb-4">
+                        Completed multiple data science projects through Datacamp, covering various aspects of data analysis, machine learning, and statistical modeling. These projects provided hands-on experience with real-world datasets and data science workflows.
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Data Analysis</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Machine Learning</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Statistical Modeling</span>
+                        <span class="bg-primary-100 text-primary-800 px-3 py-1 rounded-full text-sm">Data Visualization</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 bg-primary-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary-800">Areas of Expertise</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <!-- Skill 1 -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="text-primary-700 mb-4">
+                        <i class="fas fa-chart-bar text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-800 mb-4">Data Science</h3>
+                    <p class="mb-4">
+                        Experience in data analysis, statistical modeling, and deriving actionable insights from complex datasets using modern tools and methodologies.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Data Analysis</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Statistical Modeling</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Data Visualization</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="text-primary-700 mb-4">
+                        <i class="fas fa-robot text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-800 mb-4">AI & Machine Learning</h3>
+                    <p class="mb-4">
+                        Proficient in developing machine learning models and AI solutions to solve complex problems and extract meaningful patterns from data.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Machine Learning</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Artificial Intelligence</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Predictive Modeling</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Skill 3 -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <div class="text-primary-700 mb-4">
+                        <i class="fas fa-database text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary-800 mb-4">Data Engineering</h3>
+                    <p class="mb-4">
+                        Skilled in data preprocessing, management, and building data pipelines to ensure data quality and accessibility for analysis.
+                    </p>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Data Preprocessing</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Data Management</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary-600 mr-2"></i>
+                            <span>Exploratory Data Analysis</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Tools & Technologies -->
+            <div class="mt-16 max-w-5xl mx-auto">
+                <h3 class="text-2xl font-bold text-center mb-8 text-primary-800">Tools & Technologies</h3>
+                <div class="bg-white rounded-xl shadow-md p-6 md:p-8">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 md:gap-6">
+                        <div class="text-center">
+                            <i class="fab fa-python text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">Python</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-database text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">SQL</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-chart-line text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">Pandas</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-calculator text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">NumPy</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-chart-area text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">Matplotlib</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-chart-pie text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">Seaborn</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-brain text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">Scikit-learn</p>
+                        </div>
+                        <div class="text-center">
+                            <i class="fas fa-project-diagram text-4xl text-primary-700 mb-2"></i>
+                            <p class="font-medium">Statsmodels</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-primary-800">Projects</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <!-- Project 1 -->
+                <div class="bg-primary-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-800 mb-2">Predicting Restaurant Ratings</h3>
+                        <p class="text-sm text-primary-600 mb-4">Axia Africa Capstone Project</p>
+                        <p class="mb-4">
+                            Machine learning model to predict restaurant ratings using various features from the dataset.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Python</span>
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Pandas</span>
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Scikit-learn</span>
+                        </div>
+                        <a href="https://colab.research.google.com/drive/1_UUfBkbUcHz4yanaOT2lYBKq0d4MNx8T?usp=sharing" 
+                           class="inline-flex items-center text-primary-700 hover:text-primary-900 font-medium mobile-touch-target">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="bg-primary-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-800 mb-2">Car Insurance Claim Prediction</h3>
+                        <p class="text-sm text-primary-600 mb-4">Logistic Regression Model</p>
+                        <p class="mb-4">
+                            Logistic regression model to predict claim outcomes and identify the strongest predictors.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Python</span>
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Statsmodels</span>
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Pandas</span>
+                        </div>
+                        <a href="https://colab.research.google.com/drive/1qHTuoQtcc2FWcTAyFpoDgzncyYUOSEu4?usp=sharing" 
+                           class="inline-flex items-center text-primary-700 hover:text-primary-900 font-medium mobile-touch-target">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="bg-primary-50 rounded-xl overflow-hidden shadow-md hover:shadow-lg transition-shadow">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary-800 mb-2">Exploring Airbnb Market Trends</h3>
+                        <p class="text-sm text-primary-600 mb-4">Exploratory Data Analysis</p>
+                        <p class="mb-4">
+                            Exploratory data analysis of Airbnb market trends in New York City using provided data.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Python</span>
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">Pandas</span>
+                            <span class="bg-primary-200 text-primary-800 px-2 py-1 rounded text-xs">NumPy</span>
+                        </div>
+                        <a href="https://colab.research.google.com/drive/1gxVTM6sItL1dx2YnRvBXM84721kfQnwe?usp=sharing" 
+                           class="inline-flex items-center text-primary-700 hover:text-primary-900 font-medium mobile-touch-target">
+                            View Project <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-primary-900 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Get In Touch</h2>
+            <div class="max-w-3xl mx-auto text-center">
+                <p class="text-xl mb-8">
+                    I'm always open to discussing new opportunities and innovative projects.
+                </p>
+                <p class="mb-12">
+                    Whether you're looking for a data scientist, AI/ML engineer, or someone with a unique blend of statistical and technical expertise, I'd love to hear from you.
+                </p>
+                
+                <div class="flex flex-col md:flex-row justify-center space-y-8 md:space-y-0 md:space-x-12 mb-12">
+                    <div class="flex flex-col items-center">
+                        <div class="bg-primary-700 p-4 rounded-full mb-4">
+                            <i class="fas fa-envelope text-2xl"></i>
+                        </div>
+                        <p class="font-medium mb-2">Email</p>
+                        <a href="mailto:vincentauche03@gmail.com" class="text-primary-200 hover:text-white transition-colors mobile-touch-target">
+                            vincentauche03@gmail.com
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-col items-center">
+                        <div class="bg-primary-700 p-4 rounded-full mb-4">
+                            <i class="fas fa-file-alt text-2xl"></i>
+                        </div>
+                        <p class="font-medium mb-2">Resume</p>
+                        <a href="https://drive.google.com/file/d/1WsJULi-2owuPcnJa4Rk3AqsJC-UcAlA1/view?usp=sharing" 
+                           class="text-primary-200 hover:text-white transition-colors mobile-touch-target">
+                            View My CV
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center space-x-6 mb-12">
+                    <a href="https://www.linkedin.com/in/uchechukwu-albert-45abb5305?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B%2BXIp5HimTdqZ%2FEV%2F1cLz1g%3D%3D" 
+                       class="bg-primary-700 hover:bg-primary-600 p-3 rounded-full transition-colors mobile-touch-target">
+                        <i class="fab fa-linkedin-in text-xl"></i>
+                    </a>
+                    <a href="https://github.com/vinnybun" 
+                       class="bg-primary-700 hover:bg-primary-600 p-3 rounded-full transition-colors mobile-touch-target">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="https://x.com/Vinnydinvestor" 
+                       class="bg-primary-700 hover:bg-primary-600 p-3 rounded-full transition-colors mobile-touch-target">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="https://www.datacamp.com/portfolio/vincentuche" 
+                       class="bg-primary-700 hover:bg-primary-600 p-3 rounded-full transition-colors mobile-touch-target">
+                        <i class="fas fa-chart-line text-xl"></i>
+                    </a>
+                </div>
+                
+                <p class="text-primary-200">
+                    Currently exploring opportunities at innovative companies where I can contribute to cutting-edge projects and continue to grow professionally.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-primary-950 text-primary-200 py-6 text-center">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2024 Albert Uchechukwu Vincent. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="back-to-top" class="back-to-top" aria-label="Back to top">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="./js/script.js"></script>
+</body>
+</html>
